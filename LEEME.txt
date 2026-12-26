@@ -1,4 +1,14 @@
-Mi segunda vida — actualización de interfaz de historia.
-Sube el contenido de este ZIP a la raíz del repositorio GitHub Pages y reemplaza los archivos anteriores.
-La pantalla El mundo ahora usa un diseño de chat narrativo oscuro con ubicación, personaje, narración, diálogo, opciones y entrada libre.
-Las respuestas autónomas de personajes aún requieren conectar un modelo de IA externo.
+MI SEGUNDA VIDA - ACTUALIZACION DE INTERFAZ
+
+Incluye:
+- Pantalla de inicio renovada con apariencia inspirada en iPhone.
+- WhatsApp simulado con lista de chats y envío local de mensajes.
+- Instagram, Amazon, Spotify y otras apps simuladas con estilos propios.
+- Billetera ficticia con saldo, depósitos, pagos y movimientos locales.
+- MiMarket con catálogo ampliado, búsqueda, carrito y pedidos ficticios.
+- Gestor de mundos y personajes de la versión anterior.
+
+IMPORTANTE:
+Todas las compras, pagos, mensajes y saldos son simulaciones locales. No hay conexión con bancos, tiendas reales, WhatsApp, Instagram, Spotify ni servicios de IA. Los datos se guardan en el almacenamiento local del navegador de este dispositivo.
+
+Para GitHub Pages, coloca el contenido de este ZIP en la raíz del repositorio y reemplaza los archivos existentes cuando corresponda. No subas únicamente el ZIP: index.html debe quedar en la raíz.
