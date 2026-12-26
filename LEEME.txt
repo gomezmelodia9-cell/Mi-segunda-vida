@@ -1,2 +1,4 @@
-Mi segunda vida - simulador de teléfono virtual.
-Sube todos los archivos a la raíz del repositorio GitHub Pages, reemplazando los anteriores.
+Mi segunda vida — actualización de interfaz de historia.
+Sube el contenido de este ZIP a la raíz del repositorio GitHub Pages y reemplaza los archivos anteriores.
+La pantalla El mundo ahora usa un diseño de chat narrativo oscuro con ubicación, personaje, narración, diálogo, opciones y entrada libre.
+Las respuestas autónomas de personajes aún requieren conectar un modelo de IA externo.
