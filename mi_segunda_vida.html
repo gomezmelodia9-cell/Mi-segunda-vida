@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171522"><title>Mi segunda vida</title>
+<style>
+:root{--bg:#171522;--panel:#242235;--panel2:#302d43;--pink:#d9a5c5;--lav:#b8a6ed;--text:#f7f2fa;--muted:#bdb6ca;--green:#8bd0b2}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#171522,#29213a);color:var(--text);font:16px system-ui,-apple-system,sans-serif;min-height:100vh}
+header{padding:18px 18px 10px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#171522ed;backdrop-filter:blur(12px);z-index:3}
+h1{font-size:21px;margin:0}h2{font-size:19px;margin:5px 0 12px}h3{font-size:15px;margin:0 0 6px}.muted{color:var(--muted);font-size:13px}
+main{max-width:560px;margin:auto;padding:12px 15px 100px}.screen{display:none}.screen.active{display:block}
+.card{background:var(--panel);border:1px solid #403a53;border-radius:18px;padding:15px;margin:11px 0}
+.hero{background:linear-gradient(135deg,#45334e,#292a46);padding:20px;border-radius:22px;margin:8px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.app{border:0;background:var(--panel2);color:var(--text);border-radius:16px;padding:15px 5px;min-height:94px;font-size:13px}.app span{display:block;font-size:26px;margin-bottom:6px}
+button{cursor:pointer}button.primary{background:var(--pink);color:#251827;border:0;border-radius:13px;padding:12px 15px;font-weight:700}button.secondary{background:#39344c;color:var(--text);border:1px solid #514963;border-radius:12px;padding:10px 12px}
+input,textarea,select{width:100%;background:#191827;color:var(--text);border:1px solid #514963;border-radius:12px;padding:12px;font:inherit;margin:5px 0 12px}textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+nav{position:fixed;bottom:0;left:0;right:0;background:#171522f2;backdrop-filter:blur(15px);border-top:1px solid #403a53;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:4}
+nav button{background:none;border:0;color:var(--muted);font-size:11px;padding:5px}nav button b{display:block;font-size:20px;margin-bottom:2px}nav button.active{color:var(--pink)}
+.message{padding:11px 13px;border-radius:15px;margin:9px 0;max-width:88%;background:#39354b;line-height:1.45}.mine{margin-left:auto;background:#60465f}.event{border-left:3px solid var(--lav);padding:9px 12px;background:#302b40;border-radius:8px;margin:10px 0;color:#e6dff0;font-size:14px}
+.pill{display:inline-block;border-radius:20px;background:#403750;color:#e9d8ef;padding:5px 9px;font-size:12px;margin:2px}
+.product{display:flex;justify-content:space-between;gap:10px;align-items:center}.product strong{display:block}.small{font-size:12px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+</style></head>
+<body>
+<header><div><h1>✦ Mi segunda vida</h1><div class="muted" id="dateLine">Tu universo personal</div></div><button class="secondary" onclick="show('world')">☰ Mundo</button></header>
+<main>
+<section id="home" class="screen active">
+ <div class="hero"><div class="pill">TU UNIVERSO · PARTIDA LOCAL</div><h2>Hola, Selena ✨</h2><div class="muted">Tu otra vida comienza aquí. Crea una historia, conoce personajes y guarda cada acontecimiento.</div></div>
+ <h2>Tu teléfono</h2><div class="grid">
+ <button class="app" onclick="show('messages')"><span>💬</span>Mensajes</button><button class="app" onclick="show('social')"><span>📸</span>Social</button><button class="app" onclick="show('contacts')"><span>👥</span>Contactos</button>
+ <button class="app" onclick="show('notes')"><span>📝</span>Notas</button><button class="app" onclick="show('shop')"><span>🛍️</span>MiMarket</button><button class="app" onclick="show('pregnancy')"><span>🤰</span>Embarazo</button>
+ <button class="app" onclick="show('calendar')"><span>🗓️</span>Agenda</button><button class="app" onclick="show('world')"><span>🌎</span>El mundo</button><button class="app" onclick="show('creator')"><span>📖</span>Historias</button>
+ </div>
+ <div class="card"><h3>🔔 Actividad reciente</h3><div id="recent" class="muted">Todavía no hay acontecimientos. Tu historia te espera.</div></div>
+</section>
+<section id="creator" class="screen">
+ <h2>📖 Crear una historia</h2><p class="muted">Define el universo. Puedes pegar aquí una historia que ya tengas y continuarla.</p>
+ <label class="muted">Nombre de la historia</label><input id="storyName" value="Una vida nueva">
+ <label class="muted">Contexto del mundo</label><textarea id="context">Eres Selena, tienes 18 años. Tu historia comienza en un mundo alternativo inspirado en la realidad. A tu alrededor existen personas con vidas, vínculos, secretos y objetivos propios.</textarea>
+ <label class="muted">Géneros</label><input id="genres" value="Romance, drama, vida cotidiana, misterio, aventura y fantasía">
+ <label class="muted">Personajes iniciales (uno por línea)</label><textarea id="characters" placeholder="Nombre, edad, personalidad, relación contigo..."></textarea>
+ <button class="primary" onclick="saveStory()">Guardar historia</button> <button class="secondary" onclick="show('world')">Ir a la historia</button>
+ <div class="card"><h3>Preferencias narrativas</h3><span class="pill">Escenas medianas</span><span class="pill">Opciones + escritura libre</span><span class="pill">Tú controlas a Selena</span><p class="small">La narración automática con IA todavía no está conectada en esta primera versión. Puedes escribir y guardar escenas manualmente; después podremos conectar un motor de IA.</p></div>
+</section>
+<section id="world" class="screen">
+ <h2>🌎 El mundo</h2><div class="card"><div class="pill">ESCENA ACTUAL</div><h3 id="sceneTitle">Una noche cualquiera</h3><p id="sceneText">La noche está tranquila. Tu teléfono descansa junto a ti. Una nueva historia está esperando a que decidas qué sucede.</p><div class="event" id="worldEvent">El mundo todavía no registra acciones.</div></div>
+ <h3>¿Qué haces?</h3><div id="choices"><button class="secondary" onclick="act('Revisas tu teléfono y miras si tienes mensajes.')">Revisar el teléfono</button> <button class="secondary" onclick="act('Decides salir a conocer el vecindario.')">Salir a conocer el vecindario</button> <button class="secondary" onclick="act('Te tomas un momento para organizar tus ideas.')">Organizar tus ideas</button></div>
+ <label class="muted">O escribe tu propia acción</label><textarea id="freeAction" placeholder="Escribe lo que Selena hace o dice..."></textarea><button class="primary" onclick="customAct()">Realizar acción</button>
+ <div class="card"><h3>Registro de acontecimientos</h3><div id="log" class="muted">Aquí aparecerán tus acciones guardadas.</div></div>
+</section>
+<section id="messages" class="screen"><h2>💬 Mensajes</h2><div class="card"><div class="muted">Conversaciones de tu mundo</div><div class="message">Todavía no tienes mensajes. Los personajes que agregues podrán aparecer aquí cuando conectemos el sistema narrativo.</div></div><input id="chatName" placeholder="Nombre del contacto"><textarea id="chatText" placeholder="Escribe un mensaje de prueba..."></textarea><button class="primary" onclick="sendMessage()">Guardar mensaje</button><div id="chatLog"></div></section>
+<section id="social" class="screen"><h2>📸 Social</h2><div class="card"><h3>Tu perfil</h3><p class="muted">@selena · Tu vida, tus publicaciones.</p><textarea id="postText" placeholder="¿Qué quieres compartir hoy?"></textarea><button class="primary" onclick="post()">Publicar</button></div><div id="posts"></div></section>
+<section id="contacts" class="screen"><h2>👥 Contactos</h2><div class="card"><input id="contactName" placeholder="Nombre"><input id="contactInfo" placeholder="Edad, personalidad o relación"><button class="primary" onclick="addContact()">Añadir contacto</button></div><div id="contactList"></div></section>
+<section id="notes" class="screen"><h2>📝 Notas</h2><div class="card"><input id="noteTitle" placeholder="Título de la nota"><textarea id="noteBody" placeholder="Escribe una nota, lista o recordatorio..."></textarea><button class="primary" onclick="addNote()">Guardar nota</button></div><div id="noteList"></div></section>
+<section id="shop" class="screen"><h2>🛍️ MiMarket</h2><p class="muted">Tienda completamente ficticia. No hay pagos reales.</p><div id="products"></div><div class="card"><h3>🛒 Carrito · <span id="cartCount">0</span></h3><div id="cartItems" class="muted">Tu carrito está vacío.</div><button class="primary" onclick="checkout()">Realizar pedido ficticio</button></div><div id="orders"></div></section>
+<section id="pregnancy" class="screen"><h2>🤰 Mi embarazo</h2><div class="card"><div class="pill">MODO FICTICIO · NARRATIVO</div><h3>Seguimiento de embarazo</h3><p class="muted">Puedes activar esta trama cuando quieras o dejar que surja como parte de tu historia.</p><label class="muted">Estado</label><select id="pregState"><option>No hay embarazo en esta historia</option><option>Embarazo iniciado por decisión propia</option><option>Embarazo descubierto durante la historia</option></select><label class="muted">Semana de embarazo (si aplica)</label><input id="pregWeek" type="number" min="1" max="42" placeholder="Ej. 8"><button class="primary" onclick="savePreg()">Guardar estado ficticio</button><div id="pregSaved" class="muted"></div></div></section>
+<section id="calendar" class="screen"><h2>🗓️ Agenda</h2><div class="card"><input id="eventTitle" placeholder="Nombre del evento"><input id="eventDate" type="date"><button class="primary" onclick="addEvent()">Añadir evento</button></div><div id="eventList"></div></section>
+</main>
+<nav><button class="active" data-id="home" onclick="show('home')"><b>⌂</b>Inicio</button><button data-id="world" onclick="show('world')"><b>🌎</b>Mundo</button><button data-id="messages" onclick="show('messages')"><b>💬</b>Mensajes</button><button data-id="creator" onclick="show('creator')"><b>✎</b>Crear</button><button data-id="notes" onclick="show('notes')"><b>▤</b>Notas</button></nav>
+<footer>Mi segunda vida · Prototipo personal · Tus datos se guardan en este dispositivo/navegador.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const load=(k,d=[])=>{try{return JSON.parse(localStorage.getItem('msv_'+k))??d}catch{return d}};
+const save=(k,v)=>localStorage.setItem('msv_'+k,JSON.stringify(v));
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.id===id));render()}
+function render(){renderList('noteList',load('notes'),n=>`<div class="card"><b>${esc(n.title)}</b><p>${esc(n.body)}</p><span class="small">${n.date}</span></div>`);renderList('contactList',load('contacts'),n=>`<div class="card"><b>${esc(n.name)}</b><p class="muted">${esc(n.info)}</p></div>`);renderList('posts',load('posts'),n=>`<div class="card"><b>@selena</b><p>${esc(n)}</p></div>`);renderList('eventList',load('events'),n=>`<div class="card">🗓️ <b>${esc(n.title)}</b><p class="muted">${esc(n.date)}</p></div>`);renderList('orders',load('orders'),n=>`<div class="card">📦 Pedido ficticio · ${esc(n)} · En preparación</div>`);renderChat();renderShop();$('pregSaved').textContent=load('preg','');$('recent').textContent=load('log',[]).slice(-1)[0]||'Todavía no hay acontecimientos.';$('log').innerHTML=load('log',[]).slice().reverse().map(x=>`<div class="event">${esc(x)}</div>`).join('')||'Aquí aparecerán tus acciones guardadas.'}
+function renderList(id,arr,fn){$(id).innerHTML=arr.map(fn).join('')||'<div class="card muted">Todavía no hay elementos.</div>'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveStory(){save('story',{name:$('storyName').value,context:$('context').value,genres:$('genres').value,characters:$('characters').value});alert('Historia guardada en este dispositivo.');}
+function act(t){$('sceneText').textContent=t;$('worldEvent').textContent='Acción registrada: '+t;let a=load('log');a.push(t);save('log',a);render()}
+function customAct(){let t=$('freeAction').value.trim();if(!t)return;act('Selena: '+t);$('freeAction').value=''}
+function addNote(){let a=load('notes');a.push({title:$('noteTitle').value||'Nota sin título',body:$('noteBody').value,date:new Date().toLocaleString('es-MX')});save('notes',a);$('noteTitle').value='';$('noteBody').value='';render()}
+function addContact(){let a=load('contacts');if(!$('contactName').value.trim())return;a.push({name:$('contactName').value,info:$('contactInfo').value});save('contacts',a);$('contactName').value='';$('contactInfo').value='';render()}
+function post(){let t=$('postText').value.trim();if(!t)return;let a=load('posts');a.unshift(t);save('posts',a);$('postText').value='';render()}
+function sendMessage(){let a=load('chats');a.push({name:$('chatName').value||'Contacto',text:$('chatText').value,date:new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})});save('chats',a);$('chatText').value='';renderChat()}
+function renderChat(){$('chatLog').innerHTML=load('chats').map(x=>`<div class="card"><b>${esc(x.name)}</b><p>${esc(x.text)}</p><span class="small">${x.date}</span></div>`).join('')}
+const catalog=[['Café helado','65'],['Ramo de flores','380'],['Auriculares inalámbricos','499'],['Vestido casual','590'],['Libro de romance','220'],['Caja de chocolates','145']];
+function renderShop(){$('products').innerHTML=catalog.map((p,i)=>`<div class="card product"><div><strong>${p[0]}</strong><span class="small">$${p[1]} MXN</span></div><button class="secondary" onclick="addCart(${i})">Añadir</button></div>`).join('');let c=load('cart');$('cartCount').textContent=c.length;$('cartItems').textContent=c.length?c.map(i=>catalog[i][0]+' ($'+catalog[i][1]+')').join(' · '):'Tu carrito está vacío.'}
+function addCart(i){let c=load('cart');c.push(i);save('cart',c);renderShop()}
+function checkout(){let c=load('cart');if(!c.length){alert('Tu carrito está vacío.');return}let total=c.reduce((s,i)=>s+Number(catalog[i][1]),0);let o=load('orders');o.unshift('Compra de '+c.length+' producto(s) · $'+total+' MXN');save('orders',o);save('cart',[]);render();alert('Pedido ficticio realizado. ¡No se hizo ningún cobro!')}
+function savePreg(){let v=$('pregState').value,w=$('pregWeek').value;save('preg',v+(w?' · Semana '+w:''));render()}
+function addEvent(){if(!$('eventTitle').value.trim())return;let a=load('events');a.push({title:$('eventTitle').value,date:$('eventDate').value||'Sin fecha'});save('events',a);$('eventTitle').value='';render()}
+$('dateLine').textContent=new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
+const st=load('story',null);if(st){$('storyName').value=st.name;$('context').value=st.context;$('genres').value=st.genres;$('characters').value=st.characters}
+render();
+</script></body></html>
