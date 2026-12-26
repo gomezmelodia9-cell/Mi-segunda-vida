@@ -2,9 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171522">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icons/icon-192.png"><title>Mi segunda vida</title>
+<meta name="theme-color" content="#171522"><title>Mi segunda vida</title>
 <style>
 :root{--bg:#171522;--panel:#242235;--panel2:#302d43;--pink:#d9a5c5;--lav:#b8a6ed;--text:#f7f2fa;--muted:#bdb6ca;--green:#8bd0b2}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#171522,#29213a);color:var(--text);font:16px system-ui,-apple-system,sans-serif;min-height:100vh}
@@ -22,9 +20,51 @@ nav button{background:none;border:0;color:var(--muted);font-size:11px;padding:5p
 .pill{display:inline-block;border-radius:20px;background:#403750;color:#e9d8ef;padding:5px 9px;font-size:12px;margin:2px}
 .product{display:flex;justify-content:space-between;gap:10px;align-items:center}.product strong{display:block}.small{font-size:12px;color:var(--muted)}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+
+/* iOS-inspired visual redesign */
+:root{--bg:#090a12;--panel:rgba(255,255,255,.13);--panel2:rgba(255,255,255,.16);--pink:#f4b6d2;--lav:#c9c5ff;--text:#fff;--muted:rgba(255,255,255,.76);--green:#a8e6c6}
+body.ios-mode{
+ background:
+ radial-gradient(ellipse at 18% 18%,rgba(111,92,180,.55),transparent 42%),
+ radial-gradient(ellipse at 85% 38%,rgba(190,111,164,.42),transparent 40%),
+ radial-gradient(ellipse at 45% 92%,rgba(65,83,143,.52),transparent 48%),
+ linear-gradient(155deg,#17172d,#111321 55%,#24182f);
+ background-attachment:fixed;color:#fff;
+}
+.ios-status{height:34px;padding:7px 25px 0;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;letter-spacing:.2px;color:white}
+.ios-status-right{font-size:11px;letter-spacing:1px}
+header{position:relative;top:auto;background:transparent;backdrop-filter:none;padding:10px 22px 5px}
+header h1{font-size:25px;letter-spacing:-.7px;font-weight:750}
+header .muted{font-size:13px}
+header .secondary{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.18);border-radius:22px;color:white}
+main{max-width:560px;padding:10px 22px 120px}
+.hero{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(24px);border-radius:25px;padding:17px 18px;margin:8px 0 22px;box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.hero h2{font-size:22px;margin:10px 0}
+.card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(20px);border-radius:22px;padding:16px;margin:13px 0}
+.grid{gap:19px 14px;margin:18px 0 24px}
+.app{background:transparent;border:0;border-radius:0;color:white;padding:0 2px;min-height:0;font-size:12px;text-shadow:0 1px 5px rgba(0,0,0,.4)}
+.app span{width:61px;height:61px;margin:0 auto 6px;border-radius:17px;display:grid;place-items:center;font-size:31px;background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.10));border:1px solid rgba(255,255,255,.23);box-shadow:0 7px 17px rgba(0,0,0,.22);text-shadow:none}
+button.primary{background:#f4b6d2;color:#271a29;border:0;border-radius:18px;padding:13px 17px;font-weight:700}
+button.secondary{background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:11px 14px}
+input,textarea,select{background:rgba(12,13,25,.72);color:white;border:1px solid rgba(255,255,255,.2);border-radius:14px}
+nav{left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid rgba(255,255,255,.18);border-radius:25px;background:rgba(235,230,255,.19);backdrop-filter:blur(28px);padding:9px 5px 8px;box-shadow:0 10px 30px rgba(0,0,0,.24)}
+nav button{color:rgba(255,255,255,.76);font-size:10px}
+nav button b{font-size:21px}
+nav button.active{color:#ffd5e9}
+.message{background:rgba(255,255,255,.15);border-radius:19px}
+.mine{background:#8d79d7}
+.event{background:rgba(255,255,255,.12);border-left-color:#d9c6ff;border-radius:12px}
+.pill{background:rgba(255,255,255,.16);color:#fff}
+footer{color:rgba(255,255,255,.65)}
+.screen h2{font-size:22px;letter-spacing:-.4px}
+#home>h2{font-size:21px;margin-top:20px}
+#home .card{margin-top:20px}
+@media(min-width:500px){.app span{width:72px;height:72px;font-size:35px}}
+
 </style></head>
-<body>
-<header><div><h1>✦ Mi segunda vida</h1><div class="muted" id="dateLine">Tu universo personal</div></div><button class="secondary" onclick="show('world')">☰ Mundo</button></header>
+<body class="ios-mode">
+<div class="ios-status"><span id="iosClock">9:41</span><span class="ios-status-right">●●●  ▰  ▰</span></div>
+<header><div><h1>Mi segunda vida</h1><div class="muted" id="dateLine">Tu universo personal</div></div><button class="secondary" onclick="show('world')">☰ Mundo</button></header>
 <main>
 <section id="home" class="screen active">
  <div class="hero"><div class="pill">TU UNIVERSO · PARTIDA LOCAL</div><h2>Hola, Selena ✨</h2><div class="muted">Tu otra vida comienza aquí. Crea una historia, conoce personajes y guarda cada acontecimiento.</div></div>
@@ -83,11 +123,8 @@ function checkout(){let c=load('cart');if(!c.length){alert('Tu carrito está vac
 function savePreg(){let v=$('pregState').value,w=$('pregWeek').value;save('preg',v+(w?' · Semana '+w:''));render()}
 function addEvent(){if(!$('eventTitle').value.trim())return;let a=load('events');a.push({title:$('eventTitle').value,date:$('eventDate').value||'Sin fecha'});save('events',a);$('eventTitle').value='';render()}
 $('dateLine').textContent=new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
+function updateIosClock(){const d=new Date();$('iosClock').textContent=d.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',hour12:false});}
+updateIosClock();setInterval(updateIosClock,30000);
 const st=load('story',null);if(st){$('storyName').value=st.name;$('context').value=st.context;$('genres').value=st.genres;$('characters').value=st.characters}
 render();
-</script><script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-}
-</script>
-</body></html>
+</script></body></html>
